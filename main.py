@@ -1,11 +1,13 @@
 # This allows us to use code from the open-source
 # pygame library throughout this file
 import pygame
+import sys
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from circleshape import CircleShape
 
 def main():
     print("Starting Asteroids!")
@@ -32,6 +34,11 @@ def main():
         dt = clock.tick(60) / 1000.0
         pygame.Surface.fill(screen, (0,0,0))
         updatable.update(dt)
+        for rock in asteroids:
+            if player.collides_with(rock):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         for draws in drawable:
             draws.draw(screen)
         pygame.display.flip()
